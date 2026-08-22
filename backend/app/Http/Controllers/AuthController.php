@@ -46,6 +46,22 @@ class AuthController extends Controller
         ], 201);
     }
 
+    public function checkEmail(Request $request)
+    {
+        $request->validate(['email' => 'required|email']);
+        $user = User::where('email', $request->email)->first();
+        return response()->json([
+            'success' => true,
+            'exists' => (bool)$user,
+            'name' => $user ? $user->name : null,
+            'phone' => $user ? $user->phone : null,
+            'address_line1' => $user ? $user->address_line1 : null,
+            'city' => $user ? $user->city : null,
+            'state' => $user ? $user->state : null,
+            'pincode' => $user ? $user->pincode : null,
+        ]);
+    }
+
     public function login(Request $request)
     {
         $request->validate([

@@ -133,6 +133,66 @@ class EsteleECommerceTest extends TestCase
         $this->assertEquals($initialStock - 2, $product->stock_quantity);
     }
 
+    public function test_check_email_endpoint()
+    {
+        $response = $this->postJson('/api/auth/check-email', [
+            'email' => 'admin@estele.co',
+        ]);
+
+        $response->assertStatus(200)
+            ->assertJson([
+                'success' => true,
+                'exists' => true,
+            ]);
+
+        $response2 = $this->postJson('/api/auth/check-email', [
+            'email' => 'brandnewcustomer999@gmail.com',
+        ]);
+
+        $response2->assertStatus(200)
+            ->assertJson([
+                'success' => true,
+                'exists' => false,
+            ]);
+    }
+
+    public function test_guest_checkout_creates_user_with_password_and_returns_token()
+    {
+        $product = Product::first();
+
+        $response = $this->postJson('/api/checkout', [
+            'customer_name' => 'Meera Nair',
+            'customer_email' => 'meera.nair.test@estele.co',
+            'customer_phone' => '+91 99887 66554',
+            'password' => 'SecurePass@123',
+            'shipping_address' => [
+                'address_line1' => 'Plot 42, Jubilee Hills',
+                'city' => 'Hyderabad',
+                'state' => 'Telangana',
+                'pincode' => '500033',
+            ],
+            'items' => [
+                [
+                    'product_id' => $product->id,
+                    'quantity' => 1,
+                ]
+            ],
+            'payment_method' => 'upi',
+        ]);
+
+        $response->assertStatus(201)
+            ->assertJsonStructure([
+                'success',
+                'order',
+                'user' => ['id', 'email', 'name'],
+                'token',
+            ]);
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'meera.nair.test@estele.co',
+        ]);
+    }
+
     public function test_user_can_fetch_only_their_orders()
     {
         $response = $this->getJson('/api/user/orders?email=yash560@gmail.com');

@@ -8,8 +8,10 @@ use App\Models\Invoice;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
+use App\Models\User;
 use App\Services\MailService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 class OrderController extends Controller
@@ -34,6 +36,7 @@ class OrderController extends Controller
             'coupon_code' => 'nullable|string',
             'payment_method' => 'required|string', // 'upi', 'razorpay', 'cod'
             'user_id' => 'nullable|integer',
+            'password' => 'nullable|string|min:6',
         ]);
 
         $subtotal = 0.0;
@@ -96,6 +99,29 @@ class OrderController extends Controller
         $totalAmount = ($subtotal - $discountAmount) + $shippingFee + $taxAmount;
 
         $user = $request->user();
+        $token = null;
+
+        if (!$user) {
+            $existingUser = User::where('email', $validated['customer_email'])->first();
+            if ($existingUser) {
+                $user = $existingUser;
+                $token = $user->createToken('auth_token')->plainTextToken;
+            } elseif (!empty($validated['password'])) {
+                $user = User::create([
+                    'name' => $validated['customer_name'],
+                    'email' => $validated['customer_email'],
+                    'phone' => $validated['customer_phone'] ?? null,
+                    'password' => Hash::make($validated['password']),
+                    'role' => 'customer',
+                    'address_line1' => $validated['shipping_address']['address_line1'] ?? null,
+                    'city' => $validated['shipping_address']['city'] ?? null,
+                    'state' => $validated['shipping_address']['state'] ?? null,
+                    'pincode' => $validated['shipping_address']['pincode'] ?? null,
+                ]);
+                $token = $user->createToken('auth_token')->plainTextToken;
+            }
+        }
+
         $userId = $user ? $user->id : ($validated['user_id'] ?? null);
         $orderNumber = 'EST-ORD-' . date('Y') . '-' . strtoupper(Str::random(6));
 
@@ -143,6 +169,8 @@ class OrderController extends Controller
             'success' => true,
             'message' => 'Order placed successfully! Confirmation email has been sent.',
             'order' => $order->load(['items', 'invoice']),
+            'user' => $user,
+            'token' => $token,
         ], 201);
     }
 

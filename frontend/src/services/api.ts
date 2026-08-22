@@ -54,6 +54,31 @@ export const api = {
     }
   },
 
+  async checkEmail(email: string): Promise<{ success: boolean; exists: boolean; name?: string; phone?: string; address_line1?: string; city?: string; state?: string; pincode?: string }> {
+    try {
+      const res = await fetch(`${API_BASE}/auth/check-email`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) return await res.json();
+    } catch {}
+
+    const localUser = localStorage.getItem('estele_user');
+    if (localUser) {
+      const u = JSON.parse(localUser);
+      if (u.email?.toLowerCase() === email.toLowerCase()) {
+        return { success: true, exists: true, name: u.name, phone: u.phone };
+      }
+    }
+
+    if (email.toLowerCase() === 'admin@estele.co' || email.toLowerCase() === 'yash560@gmail.com') {
+      return { success: true, exists: true, name: email.toLowerCase() === 'admin@estele.co' ? 'Estele Admin' : 'Yash Jain' };
+    }
+
+    return { success: true, exists: false };
+  },
+
   async googleLogin(payload: { name: string; email: string; google_id?: string; avatar?: string }) {
     try {
       const res = await fetch(`${API_BASE}/auth/google`, {

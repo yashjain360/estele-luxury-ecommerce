@@ -14,6 +14,7 @@ interface AuthContextType {
   login: (email: string, pass: string) => Promise<void>;
   register: (payload: { name: string; email: string; password: string; phone?: string }) => Promise<void>;
   googleLogin: (payload: { name: string; email: string; google_id?: string; avatar?: string }) => Promise<void>;
+  setSession: (user: User, token?: string) => void;
   logout: () => void;
 }
 
@@ -79,6 +80,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const setSession = (newUser: User, newToken?: string) => {
+    setUser(newUser);
+    if (newToken) setToken(newToken);
+    setIsAuthModalOpen(false);
+    localStorage.setItem('estele_user', JSON.stringify(newUser));
+    if (newToken) localStorage.setItem('estele_token', newToken);
+  };
+
   const logout = () => {
     setUser(null);
     setToken(null);
@@ -101,6 +110,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         register,
         googleLogin,
+        setSession,
         logout,
       }}
     >
