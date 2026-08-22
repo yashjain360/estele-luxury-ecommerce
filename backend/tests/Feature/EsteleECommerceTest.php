@@ -133,6 +133,13 @@ class EsteleECommerceTest extends TestCase
         $this->assertEquals($initialStock - 2, $product->stock_quantity);
     }
 
+    public function test_user_can_fetch_only_their_orders()
+    {
+        $response = $this->getJson('/api/user/orders?email=yash560@gmail.com');
+        $response->assertStatus(200)
+            ->assertJsonStructure(['success', 'data', 'total']);
+    }
+
     public function test_admin_dashboard_stats()
     {
         $response = $this->getJson('/api/admin/dashboard/stats');

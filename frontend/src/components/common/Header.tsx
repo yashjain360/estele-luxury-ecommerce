@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Heart, ShoppingBag, User as UserIcon, MapPin, Menu, X, ChevronDown, ShieldCheck, Sparkles, LayoutDashboard } from 'lucide-react';
+import { Search, Heart, ShoppingBag, User as UserIcon, MapPin, Menu, X, ChevronDown, Sparkles, LayoutDashboard, Package } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
@@ -128,6 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="relative p-2 text-gray-700 hover:text-[#cb6b88] transition-colors cursor-pointer"
             aria-label="Wishlist"
+            title="My Wishlist"
           >
             <Heart className="w-5 h-5" />
             {wishlistCount > 0 && (
@@ -135,6 +136,19 @@ export const Header: React.FC<HeaderProps> = ({
                 {wishlistCount}
               </span>
             )}
+          </button>
+
+          {/* My Orders Direct Link */}
+          <button
+            onClick={() => {
+              setCurrentView('orders');
+            }}
+            className="hidden sm:flex items-center gap-1 p-2 text-gray-700 hover:text-[#cb6b88] transition-colors cursor-pointer"
+            aria-label="My Orders"
+            title="Track My Orders & Invoices"
+          >
+            <Package className="w-5 h-5" />
+            <span className="text-xs font-semibold">Orders</span>
           </button>
 
           {/* Cart Drawer Trigger */}

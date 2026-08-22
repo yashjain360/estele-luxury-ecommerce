@@ -236,16 +236,20 @@ export const api = {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Checkout failed');
+      if (data.order) {
+        this.savePlacedOrderLocally(data.order);
+      }
       return data;
     } catch {
       const subtotal = orderData.items.reduce((acc: number, i: any) => acc + (i.price || 999) * i.quantity, 0);
       const discount = orderData.coupon_code ? 200 : 0;
-      const tax = (subtotal - discount) * 0.03;
+      const tax = Math.round((subtotal - discount) * 0.03);
       const total = subtotal - discount + tax;
       const orderNumber = 'EST-ORD-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
       const mockOrder: Order = {
         id: Date.now(),
         order_number: orderNumber,
+        user_id: orderData.user_id,
         customer_name: orderData.customer_name,
         customer_email: orderData.customer_email,
         customer_phone: orderData.customer_phone,
@@ -280,8 +284,63 @@ export const api = {
           status: 'paid',
         }
       };
+      this.savePlacedOrderLocally(mockOrder);
       return { success: true, order: mockOrder, message: 'Order placed successfully!' };
     }
+  },
+
+  savePlacedOrderLocally(order: Order) {
+    try {
+      const existing = localStorage.getItem('estele_placed_orders');
+      const orders: Order[] = existing ? JSON.parse(existing) : [];
+      if (!orders.some((o) => o.order_number === order.order_number)) {
+        orders.unshift(order);
+        localStorage.setItem('estele_placed_orders', JSON.stringify(orders));
+      }
+    } catch {}
+  },
+
+  async getUserOrders(email?: string, userId?: number): Promise<Order[]> {
+    if (!email && !userId) {
+      return [];
+    }
+
+    const fetchedOrders: Order[] = [];
+
+    try {
+      const query = new URLSearchParams();
+      if (email) query.set('email', email);
+      if (userId) query.set('user_id', String(userId));
+      const res = await fetch(`${API_BASE}/user/orders?${query.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.data)) {
+          fetchedOrders.push(...data.data);
+        }
+      }
+    } catch {}
+
+    // Read and merge locally stored orders belonging strictly to this user
+    try {
+      const local = localStorage.getItem('estele_placed_orders');
+      if (local) {
+        const localList: Order[] = JSON.parse(local);
+        const userLocal = localList.filter(
+          (o) =>
+            (email && o.customer_email?.toLowerCase() === email.toLowerCase()) ||
+            (userId && o.user_id === userId)
+        );
+        for (const ord of userLocal) {
+          if (!fetchedOrders.some((f) => f.order_number === ord.order_number)) {
+            fetchedOrders.push(ord);
+          }
+        }
+      }
+    } catch {}
+
+    return fetchedOrders.sort(
+      (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+    );
   },
 
   async addReview(productId: number, payload: { user_name: string; rating: number; title?: string; comment: string }) {

@@ -32,6 +32,7 @@ export const CheckoutModal: React.FC = () => {
 
     try {
       const orderPayload = {
+        user_id: user?.id,
         customer_name: customerName,
         customer_email: customerEmail,
         customer_phone: customerPhone,

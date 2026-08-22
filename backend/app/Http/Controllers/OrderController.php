@@ -33,6 +33,7 @@ class OrderController extends Controller
             'items.*.quantity' => 'required|integer|min:1',
             'coupon_code' => 'nullable|string',
             'payment_method' => 'required|string', // 'upi', 'razorpay', 'cod'
+            'user_id' => 'nullable|integer',
         ]);
 
         $subtotal = 0.0;
@@ -95,11 +96,12 @@ class OrderController extends Controller
         $totalAmount = ($subtotal - $discountAmount) + $shippingFee + $taxAmount;
 
         $user = $request->user();
+        $userId = $user ? $user->id : ($validated['user_id'] ?? null);
         $orderNumber = 'EST-ORD-' . date('Y') . '-' . strtoupper(Str::random(6));
 
         $order = Order::create([
             'order_number' => $orderNumber,
-            'user_id' => $user->id ?? null,
+            'user_id' => $userId,
             'customer_name' => $validated['customer_name'],
             'customer_email' => $validated['customer_email'],
             'customer_phone' => $validated['customer_phone'],
@@ -113,7 +115,7 @@ class OrderController extends Controller
             'payment_method' => $validated['payment_method'],
             'payment_status' => $validated['payment_method'] === 'cod' ? 'pending' : 'paid',
             'order_status' => 'processing',
-            'tracking_number' => 'EST-TRK-' . rand(100000, 999999),
+            'tracking_number' => 'BLUEDART-' . rand(100000, 999999),
         ]);
 
         foreach ($orderItemsData as $itemData) {
@@ -142,6 +144,44 @@ class OrderController extends Controller
             'message' => 'Order placed successfully! Confirmation email has been sent.',
             'order' => $order->load(['items', 'invoice']),
         ], 201);
+    }
+
+    /**
+     * Get orders specifically for the logged in user or customer email
+     */
+    public function userOrders(Request $request)
+    {
+        $user = $request->user();
+        $email = $request->input('email');
+        $userId = $request->input('user_id');
+
+        $query = Order::with(['items', 'invoice'])->latest();
+
+        if ($user) {
+            $query->where(function ($q) use ($user) {
+                $q->where('user_id', $user->id)
+                  ->orWhere('customer_email', $user->email);
+            });
+        } elseif ($email) {
+            $query->where('customer_email', $email);
+        } elseif ($userId) {
+            $query->where('user_id', $userId);
+        } else {
+            return response()->json([
+                'success' => true,
+                'data' => [],
+                'total' => 0,
+                'message' => 'No active user session or email provided.'
+            ]);
+        }
+
+        $orders = $query->get();
+
+        return response()->json([
+            'success' => true,
+            'data' => $orders,
+            'total' => $orders->count(),
+        ]);
     }
 
     public function index(Request $request)

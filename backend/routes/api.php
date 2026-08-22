@@ -41,6 +41,7 @@ Route::get('/stores', [CategoryController::class, 'stores']);
 
 Route::post('/coupons/apply', [CouponController::class, 'apply']);
 Route::post('/checkout', [OrderController::class, 'checkout']);
+Route::get('/user/orders', [OrderController::class, 'userOrders']);
 Route::get('/orders/{idOrNumber}', [OrderController::class, 'show']);
 
 // ==========================================

@@ -118,8 +118,9 @@ function MainApp() {
 
         {currentView === 'orders' && (
           <UserOrdersPage
-            orders={orders}
             onBackToStore={() => setCurrentView('home')}
+            onSelectProduct={handleSelectProduct}
+            onExploreCollections={() => handleSelectCategory('all')}
           />
         )}
 
