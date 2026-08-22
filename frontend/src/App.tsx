@@ -18,12 +18,15 @@ import { AuthModal } from './components/auth/AuthModal';
 import { ResetPasswordModal } from './components/auth/ResetPasswordModal';
 import { StoreLocatorModal } from './components/storelocator/StoreLocatorModal';
 import { AdminLayout } from './components/admin/AdminLayout';
+import { AdminLoginGate } from './components/admin/AdminLoginGate';
 import { UserOrdersPage } from './components/user/UserOrdersPage';
 import { Product, Banner, Collection, StoreLocation, Order } from './types';
 import { api } from './services/api';
+import { useAuth } from './context/AuthContext';
 import { Sparkles, ArrowRight, Star, Heart, Camera } from 'lucide-react';
 
 function MainApp() {
+  const { isAuthenticated, isAdmin } = useAuth();
   const [currentView, setCurrentView] = useState<'home' | 'shop' | 'admin' | 'orders' | 'wishlist'>('home');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -71,6 +74,10 @@ function MainApp() {
   };
 
   if (currentView === 'admin') {
+    if (!isAuthenticated || !isAdmin) {
+      return <AdminLoginGate onBackToStore={() => setCurrentView('home')} />;
+    }
+
     return (
       <AdminLayout
         onBackToStore={() => setCurrentView('home')}

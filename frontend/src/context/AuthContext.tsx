@@ -45,6 +45,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [token]);
 
   const openAuthModal = (tab: 'login' | 'register' | 'forgot' = 'login') => {
+    if (user) return; // Already authenticated, no login modal should appear
     setAuthModalTab(tab);
     setIsAuthModalOpen(true);
   };
@@ -56,7 +57,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (res.user && res.token) {
       setUser(res.user);
       setToken(res.token);
-      closeAuthModal();
+      setIsAuthModalOpen(false);
     }
   };
 
@@ -65,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (res.user && res.token) {
       setUser(res.user);
       setToken(res.token);
-      closeAuthModal();
+      setIsAuthModalOpen(false);
     }
   };
 
@@ -74,13 +75,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (res.user && res.token) {
       setUser(res.user);
       setToken(res.token);
-      closeAuthModal();
+      setIsAuthModalOpen(false);
     }
   };
 
   const logout = () => {
     setUser(null);
     setToken(null);
+    setIsAuthModalOpen(false);
     localStorage.removeItem('estele_user');
     localStorage.removeItem('estele_token');
   };

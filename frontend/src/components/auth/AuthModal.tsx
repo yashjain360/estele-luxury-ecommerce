@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 
 export const AuthModal: React.FC = () => {
-  const { isAuthModalOpen, authModalTab, closeAuthModal, openAuthModal, login, register, googleLogin } = useAuth();
+  const { isAuthModalOpen, authModalTab, closeAuthModal, isAuthenticated, login, register, googleLogin } = useAuth();
 
   const [tab, setTab] = useState<'login' | 'register' | 'forgot'>(authModalTab || 'login');
   const [email, setEmail] = useState('');
@@ -15,7 +15,7 @@ export const AuthModal: React.FC = () => {
   const [forgotSuccess, setForgotSuccess] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  if (!isAuthModalOpen) return null;
+  if (!isAuthModalOpen || isAuthenticated) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

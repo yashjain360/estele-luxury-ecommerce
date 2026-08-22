@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { LayoutDashboard, ShoppingBag, Box, Truck, FileText, ArrowLeft, Plus, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, Box, Truck, FileText, ArrowLeft, Plus, ShieldCheck, LogOut, User } from 'lucide-react';
 import { AdminDashboardView } from './AdminDashboardView';
 import { AdminProductsView } from './AdminProductsView';
 import { AdminInventoryView } from './AdminInventoryView';
 import { AdminOrdersView } from './AdminOrdersView';
 import { AdminInvoicesView } from './AdminInvoicesView';
 import { Product, Order } from '../../types';
+import { useAuth } from '../../context/AuthContext';
 
 interface AdminLayoutProps {
   onBackToStore: () => void;
@@ -22,6 +23,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   onRefreshProducts,
   onRefreshOrders,
 }) => {
+  const { user, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<'dashboard' | 'products' | 'inventory' | 'orders' | 'invoices'>('dashboard');
 
   const navTabs = [
@@ -31,6 +33,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     { id: 'orders', name: 'Orders & Deliveries', icon: Truck },
     { id: 'invoices', name: 'Finance & Invoicing', icon: FileText },
   ];
+
+  const handleAdminLogout = () => {
+    logout();
+    onBackToStore();
+  };
 
   return (
     <div className="min-h-screen bg-[#f4f2ee] flex flex-col">
@@ -42,7 +49,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             className="flex items-center gap-1.5 text-xs font-bold bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Customer Storefront</span>
+            <span>Storefront</span>
           </button>
           <span className="text-gray-500 font-bold">|</span>
           <div className="flex items-center gap-2">
@@ -53,9 +60,23 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-gray-300">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="hidden sm:inline font-mono">ESTELE-API: LIVE</span>
+        <div className="flex items-center gap-4 text-xs text-gray-300">
+          <div className="hidden sm:flex items-center gap-2 bg-stone-800/90 px-3 py-1.5 rounded-xl border border-stone-700">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="font-mono text-gray-300">{user?.email || 'admin@estele.co'}</span>
+            <span className="text-[10px] bg-pink-900 text-pink-200 font-bold px-1.5 rounded uppercase">
+              {user?.role || 'Admin'}
+            </span>
+          </div>
+
+          <button
+            onClick={handleAdminLogout}
+            className="flex items-center gap-1.5 text-xs font-bold bg-red-950/80 hover:bg-red-900 text-red-200 px-3 py-1.5 rounded-lg transition-colors cursor-pointer border border-red-800/50"
+            title="Sign Out of Admin Session"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Sign Out</span>
+          </button>
         </div>
       </header>
 
