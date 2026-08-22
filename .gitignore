@@ -1,0 +1,33 @@
+# Node
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# PHP / Laravel
+/backend/vendor/
+/backend/node_modules/
+/backend/public/storage
+/backend/public/hot
+/backend/storage/*.key
+/backend/storage/framework/cache/*
+/backend/storage/framework/sessions/*
+/backend/storage/framework/views/*
+/backend/storage/logs/*
+/backend/database/*.sqlite
+/backend/database/*.sqlite-journal
+/backend/.env
+/backend/.phpunit.result.cache
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "name": "Estele Flagship - Inorbit Mall Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "address": "Ground Floor, Inorbit Mall, Mindspace Madhapur",
+    "phone": "+91 40 4488 5566",
+    "hours": "10:30 AM - 9:30 PM",
+    "lat": 17.4375,
+    "lng": 78.3845
+  },
+  {
+    "id": 2,
+    "name": "Estele - Phoenix Marketcity Mumbai",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "address": "First Floor, LBS Marg, Kurla West",
+    "phone": "+91 22 6180 1234",
+    "hours": "11:00 AM - 10:00 PM",
+    "lat": 19.0864,
+    "lng": 72.889
+  },
+  {
+    "id": 3,
+    "name": "Estele - Nexus Koramangala Bangalore",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "address": "Upper Ground Floor, Hosur Road, Koramangala",
+    "phone": "+91 80 2206 7890",
+    "hours": "10:00 AM - 9:30 PM",
+    "lat": 12.9352,
+    "lng": 77.6145
+  },
+  {
+    "id": 4,
+    "name": "Estele - Select CITYWALK Delhi",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "address": "A-3, District Centre, Saket",
+    "phone": "+91 11 4211 4200",
+    "hours": "10:00 AM - 10:00 PM",
+    "lat": 28.5284,
+    "lng": 77.2185
+  },
+  {
+    "id": 5,
+    "name": "Estele - Phoenix Mall of Asia Bangalore",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "address": "Bellary Road, Byatarayanapura, Yelahanka",
+    "phone": "+91 80 4567 8901",
+    "hours": "10:00 AM - 10:00 PM",
+    "lat": 13.0645,
+    "lng": 77.5921
+  },
+  {
+    "id": 6,
+    "name": "Estele - Express Avenue Chennai",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "address": "Club House Road, Royapettah",
+    "phone": "+91 44 2846 3333",
+    "hours": "10:30 AM - 9:30 PM",
+    "lat": 13.0587,
+    "lng": 80.2641
+  },
+  {
+    "id": 7,
+    "name": "Estele - South City Mall Kolkata",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "address": "Prince Anwar Shah Road, Jadavpur",
+    "phone": "+91 33 4007 2222",
+    "hours": "10:30 AM - 9:00 PM",
+    "lat": 22.5015,
+    "lng": 88.3618
+  },
+  {
+    "id": 8,
+    "name": "Estele - Phoenix Citadel Indore",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "address": "MR 10 Road, Jhalariya",
+    "phone": "+91 731 668 9000",
+    "hours": "11:00 AM - 9:30 PM",
+    "lat": 22.7533,
+    "lng": 75.8937
+  },
+  {
+    "id": 9,
+    "name": "Estele - Elante Mall Chandigarh",
+    "city": "Chandigarh",
+    "state": "Punjab",
+    "address": "Industrial Area Phase I",
+    "phone": "+91 172 465 8888",
+    "hours": "10:30 AM - 9:30 PM",
+    "lat": 30.7055,
+    "lng": 76.8013
+  },
+  {
+    "id": 10,
+    "name": "Estele - Lulu Mall Kochi",
+    "city": "Kochi",
+    "state": "Kerala",
+    "address": "NH 544, Edappally",
+    "phone": "+91 484 272 7777",
+    "hours": "10:00 AM - 10:00 PM",
+    "lat": 10.0275,
+    "lng": 76.3081
+  },
+  {
+    "id": 11,
+    "name": "Estele - VR Mall Surat",
+    "city": "Surat",
+    "state": "Gujarat",
+    "address": "Dumas Road, Magdalla",
+    "phone": "+91 261 672 0000",
+    "hours": "11:00 AM - 9:30 PM",
+    "lat": 21.1517,
+    "lng": 72.7667
+  },
+  {
+    "id": 12,
+    "name": "Estele - World Trade Park Jaipur",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "address": "JLN Marg, Malviya Nagar",
+    "phone": "+91 141 272 8000",
+    "hours": "10:30 AM - 9:30 PM",
+    "lat": 26.853,
+    "lng": 75.805
+  }
+]

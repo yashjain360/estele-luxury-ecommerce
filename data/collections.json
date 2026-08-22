@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Hasli Collection",
+    "slug": "hasli-collection",
+    "description": "Iconic traditional and modern Hasli statement neckpieces",
+    "image": "https://estele.co/cdn/shop/files/Hasli_Collection_Banner-2_jpg.jpg?width=600",
+    "badge": "NEW"
+  },
+  {
+    "id": 2,
+    "title": "Crystal Blooms",
+    "slug": "crystal-blooms",
+    "description": "Intricately handset Austrian crystals and sparkling florals",
+    "image": "https://estele.co/cdn/shop/files/banner.jpg_3.jpg?width=600",
+    "badge": "TRENDING"
+  },
+  {
+    "id": 3,
+    "title": "Rakhi Gift Guide",
+    "slug": "rakhi-gifting-guide",
+    "description": "Curated celebration jewelry and gift boxes for loved ones",
+    "image": "https://estele.co/cdn/shop/files/Banner.jpg_2.jpg?width=600",
+    "badge": "FESTIVE"
+  },
+  {
+    "id": 4,
+    "title": "New Arrivals",
+    "slug": "new-arrivals",
+    "description": "The freshest jewelry designs curated for modern divas",
+    "image": "https://estele.co/cdn/shop/files/Rakshabandhan_Banner_Creative_2612-1080-morbagh_creative.jpg_1.jpg?width=600",
+    "badge": "HOT"
+  },
+  {
+    "id": 5,
+    "title": "Sitara Collection",
+    "slug": "sitara",
+    "description": "Starry brilliance, cubic zirconia & regal elegance",
+    "image": "https://estele.co/cdn/shop/files/Banner.jpg_1_54ef9678-0bf5-4964-a1a1-e441f615f57e.jpg?width=600",
+    "badge": "POPULAR"
+  },
+  {
+    "id": 6,
+    "title": "Wedding Season",
+    "slug": "wedding-collection",
+    "description": "Bridal, festive, and cocktail jewelry sets",
+    "image": "https://cdn.shopify.com/s/files/1/2436/4429/files/AD-104-703ER.jpg?width=600",
+    "badge": "ROYAL"
+  },
+  {
+    "id": 7,
+    "title": "Necklaces",
+    "slug": "necklaces",
+    "description": "Chokers, pendant necklaces, and bridal sets",
+    "image": "https://cdn.shopify.com/s/files/1/2436/4429/products/GAN-07_DEITY_1_344decd0-058b-4aed-92f0-35797ec801f1.jpg?width=600",
+    "badge": "BESTSELLER"
+  },
+  {
+    "id": 8,
+    "title": "Earrings",
+    "slug": "earrings",
+    "description": "Jhumkas, studs, drops, dangles, and hoops",
+    "image": "https://cdn.shopify.com/s/files/1/2436/4429/products/491-710-3ER.jpg?width=600",
+    "badge": "TOP RATED"
+  },
+  {
+    "id": 9,
+    "title": "Rings",
+    "slug": "rings",
+    "description": "Adjustable statement rings and solitaire bands",
+    "image": "https://cdn.shopify.com/s/files/1/2436/4429/files/1_c6187433-84a4-47f1-8c52-105b1ff904ba.jpg?width=600",
+    "badge": "CLASSIC"
+  },
+  {
+    "id": 10,
+    "title": "Bracelets & Bangles",
+    "slug": "bracelets",
+    "description": "Kada, charm bracelets, and tennis bracelets",
+    "image": "https://cdn.shopify.com/s/files/1/2436/4429/files/Let_Your_Jewellery_Talk-02_4c15a2c9-d33b-4e88-b4e7-9c7cfc3b6d98.jpg?width=600",
+    "badge": "ELEGANT"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "title": "Sitaara Collection",
+    "subtitle": "Radiant Solitaire Sparkle Crafted for Royal Celebrations",
+    "tag": "LUXURY EDITION",
+    "image": "https://estele.co/cdn/shop/files/Rakshabandhan_Banner_Creative_2612-1080-morbagh_creative.jpg_1.jpg?format=pjpg&v=1785494658&width=2612",
+    "mobile_image": "https://estele.co/cdn/shop/files/Rakshabandhan_Banner_Creative_750-1000-1_jpg.jpg?format=pjpg&v=1785494686&width=750",
+    "link": "/collections/sitara",
+    "button_text": "SHOP SITAARA",
+    "badge": "NEW ARRIVAL"
+  },
+  {
+    "id": 2,
+    "title": "Hasli Collection",
+    "subtitle": "Timeless Elegance & Contemporary Statement Neckpieces",
+    "tag": "TRENDING NOW",
+    "image": "https://estele.co/cdn/shop/files/Hasli_Collection_Banner-2_jpg.jpg?format=pjpg&v=1784201314&width=2612",
+    "mobile_image": "https://estele.co/cdn/shop/files/Hasli_Mobile_Banner-2_jpg.jpg?format=pjpg&v=1784201336&width=750",
+    "link": "/collections/hasli-collection",
+    "button_text": "EXPLORE HASLI",
+    "badge": "HOT"
+  },
+  {
+    "id": 3,
+    "title": "Crystal Blooms & Wedding Season",
+    "subtitle": "Exquisite 24Kt Gold & Rose Gold Plated Ensembles",
+    "tag": "WEDDING EDIT",
+    "image": "https://estele.co/cdn/shop/files/banner.jpg_3.jpg?format=pjpg&v=1785220320&width=2612",
+    "mobile_image": "https://estele.co/cdn/shop/files/Rakshabandhan_Banner_Creative_750-1000-1_jpg.jpg?format=pjpg&v=1785494686&width=750",
+    "link": "/collections/wedding-collection",
+    "button_text": "SHOP WEDDING",
+    "badge": "SPECIAL OFFER"
+  },
+  {
+    "id": 4,
+    "title": "Rakhi & Festive Gift Guide",
+    "subtitle": "Buy 2 Get 20% Off | Buy 3 Get 30% Off Sitewide",
+    "tag": "FESTIVE SALE",
+    "image": "https://estele.co/cdn/shop/files/Banner.jpg_2.jpg?format=pjpg&v=1780052350&width=2612",
+    "mobile_image": "https://estele.co/cdn/shop/files/Hasli_Mobile_Banner-2_jpg.jpg?format=pjpg&v=1784201336&width=750",
+    "link": "/collections/rakhi-gifting-guide",
+    "button_text": "EXPLORE GIFTS",
+    "badge": "FLAT 50% OFF"
+  }
+]
